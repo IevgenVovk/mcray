@@ -43,7 +43,7 @@
 namespace Utils {
 
 #define DIR_DELIMITER_STR "/"
-#define TABLES_DIR "tables" DIR_DELIMITER_STR
+#define TABLES_DIR "${CMAKE_INSTALL_PREFIX}/share/mcray/tables" DIR_DELIMITER_STR
 
 class Exception
 {
