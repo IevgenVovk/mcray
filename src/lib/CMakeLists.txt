@@ -33,7 +33,6 @@ endif (Fortran_COMPILER_NAME MATCHES "gfortran.*")
 
 
 add_definitions(-DUSE_GSL)
-include_directories(../OS/include ../../OS/include ../external)
 
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fopenmp")
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fopenmp")
@@ -53,6 +52,12 @@ FIND_LIBRARY(C_LIBRARY c)
 FIND_LIBRARY(GSL_LIBRARY gsl)
 FIND_LIBRARY(GSLCBLAS_LIBRARY gslcblas)
 
+configure_file(Utils.h.in Utils.h)
+configure_file(GZK.cpp GZK.cpp)
+include_directories(${CMAKE_CURRENT_BINARY_DIR})
+include_directories(${CMAKE_CURRENT_SOURCE_DIR})
+include_directories(../external)
+
 set(SOURCE_FILES
 ../external/SOPHIA/eventgen.f
         ../external/SOPHIA/inpoutput.f
@@ -61,70 +66,38 @@ set(SOURCE_FILES
         ../external/SOPHIA/sampling.f
 sophia2cpp.f
 Sophia.cpp
-Sophia.h
 Background.cpp
-Background.h
 Cosmology.cpp
-Cosmology.h
 Debug.cpp
-Debug.h
 Deflection1D.cpp
-Deflection1D.h
 Deflection3D.cpp
-Deflection3D.h
 Filter.cpp
-Filter.h
 GammaPP.cpp
-GammaPP.h
-GZK.cpp
-GZK.h
+${CMAKE_CURRENT_BINARY_DIR}/GZK.cpp
 ICS.cpp
-ICS.h
 Inoue12IROSpectrum.cpp
-Inoue12IROSpectrum.h
 Interaction.cpp
-Interaction.h
 MathUtils.cpp
-MathUtils.h
 NeutronDecay.cpp
-NeutronDecay.h
 Nucleus.cpp
-Nucleus.h
 Output.cpp
-Output.h
 PPP.cpp
-PPP.h
 Particle.cpp
-Particle.h
 ParticleStack.cpp
-ParticleStack.h
 PropagationEngine.cpp
-PropagationEngine.h
 ProtonPP.cpp
-ProtonPP.h
 Randomizer.cpp
-Randomizer.h
 TableBackgrounds.cpp
-TableBackgrounds.h
 TableFunction.cpp
-TableFunction.h
 TableReader.cpp
-TableReader.h
 Test.cpp
-Test.h
 Thinning.cpp
-Thinning.h
 Units.cpp
-Units.h
 Utils.cpp
-Utils.h
 main.cpp
 PhotoDisintegration.cpp
-PhotoDisintegration.h
 SteckerEBL.cpp
-SteckerEBL.h
 Stecker16Background.cpp
-Stecker16Background.h
 Logger.cpp
 Logger.h)
 
